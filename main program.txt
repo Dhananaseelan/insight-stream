@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insight Stream: Navigate the News Landscape</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f9; }
+    header { background: #2a4d9c; color: white; padding: 20px; text-align: center; }
+    .search-bar { text-align: center; margin: 15px; }
+    .search-bar input { width: 50%; padding: 10px; border-radius: 5px; border: 1px solid #aaa; font-size: 16px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 10px; }
+    .item { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1); cursor: pointer; }
+    .item h2 { margin: 0; color: #2a4d9c; }
+    .detail, .category, .home { display: none; }
+    .detail h2 { color: #2a4d9c; }
+    .detail img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+    .back-btn { display: inline-block; margin: 10px 5px 0 0; text-decoration: none;
+                background: #2a4d9c; color: white; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Insight Stream: Navigate the News Landscape</h1>
+    <p>Click a category ? read headlines ? open full news</p>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search news..." onkeyup="searchNews()">
+  </div>
+
+  <div class="container">
+
+    <!-- Home (Categories) -->
+    <div id="home" class="home">
+      <div class="item" onclick="openCategory('edu')"><h2>?? Education</h2></div>
+      <div class="item" onclick="openCategory('tech')"><h2>?? Technology</h2></div>
+      <div class="item" onclick="openCategory('eco')"><h2>?? Economics</h2></div>
+      <div class="item" onclick="openCategory('sports')"><h2>?? Sports</h2></div>
+      <div class="item" onclick="openCategory('world')"><h2>?? World</h2></div>
+    </div>
+
+    <!-- Education Headlines -->
+    <div id="edu" class="category">
+      <div class="item" onclick="openDetail('edu1')"><h2>11th Public Exam Cancelled</h2></div>
+      <div class="item" onclick="openDetail('edu2')"><h2>Smartinternz Program for Students</h2></div>
+      <div class="item" onclick="openDetail('edu3')"><h2>New Scholarship Schemes Launched</h2></div>
+      <span class="back-btn" onclick="goHome()">? Back</span>
+    </div>
+
+    <!-- Technology Headlines -->
+    <div id="tech" class="category">
+      <div class="item" onclick="openDetail('tech1')"><h2>NanMudhalvan Program Success</h2></div>
+      <div class="item" onclick="openDetail('tech2')"><h2>AI Adoption Increasing in Tamil Nadu</h2></div>
+      <div class="item" onclick="openDetail('tech3')"><h2>Startup Ecosystem Growing Rapidly</h2></div>
+      <span class="back-btn" onclick="goHome()">? Back</span>
+    </div>
+
+    <!-- Economics Headlines -->
+    <div id="eco" class="category">
+      <div class="item" onclick="openDetail('eco1')"><h2>Digital Education Market Growth</h2></div>
+      <div class="item" onclick="openDetail('eco2')"><h2>Stock Market Sees Positive Trends</h2></div>
+      <div class="item" onclick="openDetail('eco3')"><h2>Rural Economy Strengthening</h2></div>
+      <span class="back-btn" onclick="goHome()">? Back</span>
+    </div>
+
+    <!-- Sports Headlines -->
+    <div id="sports" class="category">
+      <div class="item" onclick="openDetail('sports1')"><h2>India Wins Cricket Series</h2></div>
+      <div class="item" onclick="openDetail('sports2')"><h2>Trichy Hosts Football Championship</h2></div>
+      <div class="item" onclick="openDetail('sports3')"><h2>Asian Games Preparation in Full Swing</h2></div>
+      <span class="back-btn" onclick="goHome()">? Back</span>
+    </div>
+
+    <!-- World Headlines -->
+    <div id="world" class="category">
+      <div class="item" onclick="openDetail('world1')"><h2>Global Summit on Climate Change</h2></div>
+      <div class="item" onclick="openDetail('world2')"><h2>International Education Reforms</h2></div>
+      <div class="item" onclick="openDetail('world3')"><h2>Technology Partnerships Strengthened</h2></div>
+      <span class="back-btn" onclick="goHome()">? Back</span>
+    </div>
+
+    <!-- ===== Details (4 lines each) ===== -->
+
+    <!-- Education -->
+    <div id="edu1" class="detail">
+      <h2>11th Public Exam Cancelled</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Classroom.jpg" alt="">
+      <p>The Tamil Nadu government cancelled the 11th exam this year. The decision aims to reduce stress and support flexible learning. Internal assessments will replace the final exams. Parents welcomed the move as a relief for students.</p>
+      <span class="back-btn" onclick="goCategory('edu')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="edu2" class="detail">
+      <h2>Smartinternz Program for Students</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Students_computer.jpg" alt="">
+      <p>The Smartinternz initiative connects students with global internships. It helps them gain industry skills before graduation. Colleges in Tamil Nadu already use the program. Certificates provided improve career opportunities.</p>
+      <span class="back-btn" onclick="goCategory('edu')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="edu3" class="detail">
+      <h2>New Scholarship Schemes Launched</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Graduation_cap_tassel.jpg" alt="">
+      <p>The government announced new scholarships for poor students. The scheme supports tuition, books, and hostel fees. It mainly encourages higher education among girls. NGOs are spreading awareness in rural areas.</p>
+      <span class="back-btn" onclick="goCategory('edu')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <!-- Technology -->
+    <div id="tech1" class="detail">
+      <h2>NanMudhalvan Program Success</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/College_students.jpg" alt="">
+      <p>The NanMudhalvan program reached lakhs of students. It offers training in AI, cloud, and analytics. The initiative improves employability skills. Students gave positive feedback on career benefits.</p>
+      <span class="back-btn" onclick="goCategory('tech')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="tech2" class="detail">
+      <h2>AI Adoption Increasing in Tamil Nadu</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Artificial_Intelligence_in_Industry.jpg" alt="">
+      <p>AI use is rapidly growing across Tamil Nadu. Companies apply AI in healthcare, education, and governance. The state promotes AI for public services. Experts see AI as key to future growth.</p>
+      <span class="back-btn" onclick="goCategory('tech')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="tech3" class="detail">
+      <h2>Startup Ecosystem Growing Rapidly</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Startup_team.jpg" alt="">
+      <p>Tamil Nadu?s startup scene is expanding quickly. Young entrepreneurs are entering diverse industries. Government policies support incubation centers. Investors show rising interest in local ventures.</p>
+      <span class="back-btn" onclick="goCategory('tech')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <!-- Economics -->
+    <div id="eco1" class="detail">
+      <h2>Digital Education Market Growth</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Online_learning.jpg" alt="">
+      <p>India?s digital education market is growing fast. E-learning platforms attract schools and colleges. Students benefit from online access to courses. The trend is strong in Tamil Nadu too.</p>
+      <span class="back-btn" onclick="goCategory('eco')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="eco2" class="detail">
+      <h2>Stock Market Sees Positive Trends</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Stock_market_board.jpg" alt="">
+      <p>Indian stock markets are showing positive signals. Investors are optimistic after recent reforms. Key indices recorded steady upward growth. Analysts expect stability in coming months.</p>
+      <span class="back-btn" onclick="goCategory('eco')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="eco3" class="detail">
+      <h2>Rural Economy Strengthening</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Indian_farmers.jpg" alt="">
+      <p>The rural economy shows improvement this year. Agriculture output increased after good monsoons. Rural employment schemes boosted household income. Economists call it a sign of recovery.</p>
+      <span class="back-btn" onclick="goCategory('eco')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <!-- Sports -->
+    <div id="sports1" class="detail">
+      <h2>India Wins Cricket Series</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Cricket_match.jpg" alt="">
+      <p>India secured victory in the latest cricket series. Players delivered strong batting and bowling. Fans celebrated across the country with pride. The win boosts India?s global cricket standing.</p>
+      <span class="back-btn" onclick="goCategory('sports')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="sports2" class="detail">
+      <h2>Trichy Hosts Football Championship</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Football_match.jpg" alt="">
+      <p>Trichy hosted a major football tournament recently. Teams from multiple states participated. The event drew huge local crowds. Organizers plan to make it an annual event.</p>
+      <span class="back-btn" onclick="goCategory('sports')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="sports3" class="detail">
+      <h2>Asian Games Preparation in Full Swing</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Asian_Games.jpg" alt="">
+      <p>Indian athletes prepare hard for the Asian Games. Training camps are being held nationwide. Sports authorities provide full support to players. Hopes are high for medal-winning performances.</p>
+      <span class="back-btn" onclick="goCategory('sports')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <!-- World -->
+    <div id="world1" class="detail">
+      <h2>Global Summit on Climate Change</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Climate_change_summit.jpg" alt="">
+      <p>Leaders met for a global climate summit. Discussions focused on reducing carbon emissions. Countries pledged stronger actions for sustainability. NGOs welcomed the international cooperation.</p>
+      <span class="back-btn" onclick="goCategory('world')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="world2" class="detail">
+      <h2>International Education Reforms</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Education_meeting.jpg" alt="">
+      <p>Several nations announced reforms in education. Focus is on digital learning and inclusion. Exchange programs will expand for students. Experts believe this boosts global collaboration.</p>
+      <span class="back-btn" onclick="goCategory('world')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+    <div id="world3" class="detail">
+      <h2>Technology Partnerships Strengthened</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Technology_agreement.jpg" alt="">
+      <p>Global technology partnerships are being renewed. Countries agree to share innovation resources. Joint research projects will expand this year. Experts predict strong global growth in tech.</p>
+      <span class="back-btn" onclick="goCategory('world')">? Back</span>
+      <span class="back-btn" onclick="goHome()">?? Home</span>
+    </div>
+
+  </div>
+
+  <script>
+    window.onload = () => { goHome(); };
+
+    function openCategory(id) {
+      hideAll();
+      document.getElementById(id).style.display = "block";
+    }
+    function openDetail(id) {
+      hideAll();
+      document.getElementById(id).style.display = "block";
+    }
+    function goHome() {
+      hideAll();
+      document.getElementById("home").style.display = "block";
+    }
+    function goCategory(id) {
+      hideAll();
+      document.getElementById(id).style.display = "block";
+    }
+    function hideAll() {
+      document.querySelectorAll(".home, .category, .detail")
+        .forEach(div => div.style.display = "none");
+    }
+    function searchNews() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const items = document.querySelectorAll('.home .item');
+      items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
